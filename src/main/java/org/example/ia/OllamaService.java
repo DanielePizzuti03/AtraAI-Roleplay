@@ -35,6 +35,7 @@ public class OllamaService implements ServizioIA {
     // per intero e una parte gira sul processore, quindi una risposta può richiedere minuti
     private static final Duration TIMEOUT_RISPOSTA = Duration.ofMinutes(10);
     private static final String CONTENUTO = "content";
+    private static final String COME_RIPROVARE = "riprova con Rinvia Msg o Rigenera dal menu dell'ultimo messaggio";
     private static final Logger LOGGER = Logger.getLogger(OllamaService.class.getName());
     private static final List<String> SEGNALI_MEMORIA = List.of("failed to allocate", "unable to allocate",
             "out of memory", "requires more system memory", "cudamalloc failed");
@@ -64,7 +65,7 @@ public class OllamaService implements ServizioIA {
                     + " e riprova.", e);
         } catch (HttpTimeoutException e) {
             throw new ModelloNonDisponibileException("Il modello '" + idModello
-                    + "' non ha risposto entro " + TIMEOUT_RISPOSTA.toMinutes() + " minuti: riprova con Rigenera.", e);
+                    + "' non ha risposto entro " + TIMEOUT_RISPOSTA.toMinutes() + " minuti: " + COME_RIPROVARE + ".", e);
         } catch (IOException e) {
             throw new ModelloNonDisponibileException("Errore di comunicazione con Ollama: " + e.getMessage(), e);
         } catch (InterruptedException e) {
@@ -120,7 +121,7 @@ public class OllamaService implements ServizioIA {
             if (memoriaInsufficiente(risposta.body())) {
                 throw new ModelloNonDisponibileException("Non c'è abbastanza memoria libera per caricare il modello '"
                         + idModello + "' in questo momento.\n\nChiudi i programmi che ne usano molta (browser, IntelliJ…)"
-                        + " e riprova con Rinvia Msg dal menu del tuo messaggio, oppure apri una nuova chat con"
+                        + " e " + COME_RIPROVARE + ", oppure apri una nuova chat con"
                         + " Margherita, il modello più leggero.");
             }
             if (risposta.body().contains("exceeds the available context size")) {
@@ -143,7 +144,8 @@ public class OllamaService implements ServizioIA {
             throw new ModelloNonDisponibileException("La risposta di Ollama non è valida.", e);
         }
         if (testo.isEmpty()) {
-            throw new ModelloNonDisponibileException("Il modello ha restituito una risposta vuota: prova con Rigenera.");
+            throw new ModelloNonDisponibileException("Il modello ha restituito una risposta vuota: "
+                    + COME_RIPROVARE + ".");
         }
         return testo;
     }
