@@ -18,13 +18,15 @@ import org.example.bean.RoleplayBean;
  * quelle che aprono un'altra schermata partono dal nodo {@code sorgente}.
  */
 public final class AzioniSchede {
+    private static final String MODIFICA_BOT = "Modifica Bot";
+
     private AzioniSchede() {
     }
 
     public static MenuItem[] perBot(BotBean bot, Node sorgente, Runnable aggiorna) {
         GestioneBotController gestione = new GestioneBotController();
         return new MenuItem[]{
-                ElementiGrafici.voce(MaterialDesignP.PENCIL, "Modifica Bot", () -> apriModificaBot(sorgente, bot.getId())),
+                ElementiGrafici.voce(MaterialDesignP.PENCIL, MODIFICA_BOT, () -> apriModificaBot(sorgente, bot.getId())),
                 new SeparatorMenuItem(),
                 ElementiGrafici.vocePericolosa(MaterialDesignD.DELETE, "Elimina Bot", () -> {
                     if (Avvisi.conferma("Vuoi davvero eliminare il bot '" + bot.getNome() + "'?")) {
@@ -51,7 +53,7 @@ public final class AzioniSchede {
     public static MenuItem[] perChat(RoleplayBean chat, Node sorgente, Runnable aggiorna) {
         GestioneRoleplayController gestione = new GestioneRoleplayController();
         return new MenuItem[]{
-                ElementiGrafici.voce(MaterialDesignP.PENCIL, "Modifica Bot", () -> apriModificaBot(sorgente, chat.idBot())),
+                ElementiGrafici.voce(MaterialDesignP.PENCIL, MODIFICA_BOT, () -> apriModificaBot(sorgente, chat.idBot())),
                 new SeparatorMenuItem(),
                 ElementiGrafici.vocePericolosa(MaterialDesignD.DELETE, "Elimina Chat", () -> {
                     if (Avvisi.conferma("Vuoi eliminare la chat con " + chat.nomeBot() + " e tutti i suoi messaggi?")) {
@@ -74,7 +76,7 @@ public final class AzioniSchede {
      */
     public static void apriModificaBot(Node sorgente, int idBot) {
         Avvisi.calcola(() -> new GestioneBotController().caricaBot(idBot)).ifPresent(bot ->
-                Navigazione.vaiA(sorgente, "CreazioneBot.fxml", "Modifica Bot", CreazioneBotController.class)
+                Navigazione.vaiA(sorgente, "CreazioneBot.fxml", MODIFICA_BOT, CreazioneBotController.class)
                         .ifPresent(form -> form.preparaModifica(bot)));
     }
 
