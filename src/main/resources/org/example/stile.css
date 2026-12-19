@@ -1,0 +1,87 @@
+/* Foglio di stile comune alle schermate: gli stili specifici restano negli FXML.
+   I colori sono le variabili -atra-* definite da colori.css. Gli sfondi e i bordi
+   dei controlli qui sotto stanno invece in quel file, con i colori scritti per esteso (il motivo è spiegato lì).
+   Il cursore a manina si imposta nel codice (FXML e Java): "hand" esiste solo in JavaFX, non nel CSS standard. */
+
+/* Menu a icona (impostazioni e tre puntini): è l'icona stessa ad aprire il menu, quindi niente freccia ▾ accanto.
+   Le icone (classe Icona) prendono da sole il colore e la grandezza del testo che accompagnano. */
+.menu-icona {
+    -fx-background-color: transparent;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    /* Il MenuButton colora l'etichetta interna con -fx-text-base-color: -fx-text-fill non basta */
+    -fx-text-base-color: -atra-testo;
+}
+
+/* Variante meno appariscente, accanto ai fumetti della chat */
+.menu-icona.menu-tenue {
+    -fx-text-base-color: -atra-testo-tenue;
+}
+
+.menu-icona > .arrow-button {
+    -fx-padding: 0;
+}
+
+.menu-icona > .arrow-button > .arrow {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+/* Menu a tendina (quelli delle impostazioni e dei tre puntini, ma anche il tasto destro sui campi di testo), con i colori della GUI.
+   Il menu eredita lo stile del pulsante che lo apre: senza questa regola le voci avrebbero il testo
+   grande e in grassetto dei menu a icona, nel colore pensato per lo sfondo della pagina.
+   Il bordo di 1px rientra nel margine: in tutto restano 4px sopra e sotto e 1px ai lati. */
+.context-menu {
+    -fx-background-insets: 0;
+    -fx-background-radius: 6px;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-padding: 3px 0 3px 0;
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-text-base-color: -atra-testo;
+    /* Voce sotto il mouse */
+    -fx-selection-bar: -atra-selezione;
+    -fx-selection-bar-text: -atra-testo;
+    -fx-focused-text-base-color: -atra-testo;
+}
+
+.context-menu .menu-item {
+    -fx-padding: 6px 14px 6px 10px;
+}
+
+/* Voci che cancellano qualcosa: in rosso anche sotto il mouse. È una classe e non uno stile scritto nel codice
+   perché la variabile -atra-pericolo si risolve solo quando il menu è già agganciato alla schermata. */
+.menu-item.voce-pericolosa .label {
+    -fx-text-fill: -atra-pericolo;
+}
+
+/* Menu a scelta (ComboBox). Come per i menu a icona, il colore del valore scelto si dà con -fx-text-base-color:
+   con -fx-text-fill restava grigio scuro sul fondo scuro, cioè invisibile. */
+.combo-box-base {
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-font-size: 14px;
+    -fx-text-base-color: -atra-testo;
+}
+
+/* Finché non si sceglie nulla resta il suggerimento, più tenue del valore scelto
+   (la classe senza-scelta la mette e la toglie ElementiGrafici.preparaScelta) */
+.combo-box.senza-scelta > .list-cell {
+    -fx-text-fill: -atra-testo-spento;
+}
+
+/* Elenco aperto, come i menu a tendina: il colore del testo delle voci si adatta da solo al fondo.
+   Come per .context-menu, il bordo di 1px prende il posto del margine di 1px di JavaFX. */
+.combo-box-popup > .list-view {
+    -fx-background-insets: 0;
+    -fx-border-width: 1px;
+    -fx-padding: 0;
+    -fx-control-inner-background: -atra-scheda;
+    -fx-selection-bar-non-focused: -atra-selezione;
+    -fx-accent: -atra-selezione;
+}
+
+.combo-box-popup > .list-view > .virtual-flow > .clipped-container > .sheet > .list-cell {
+    -fx-padding: 8px 10px 8px 10px;
+}

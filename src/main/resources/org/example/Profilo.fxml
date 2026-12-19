@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.example.controller.Icona?>
+
+<BorderPane prefHeight="720.0" prefWidth="1080.0" style="-fx-background-color: -atra-sfondo;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.ProfiloController">
+
+    <!-- HEADER: Tasto Indietro e Titolo, come nelle altre schermate -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="70.0" style="-fx-background-color: -atra-barra; -fx-border-color: -atra-bordo; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets left="30.0" right="30.0" />
+            </padding>
+            <!-- Tasto Indietro (in un riquadro largo quanto lo spaziatore a destra, così il titolo resta centrato) -->
+            <HBox alignment="CENTER_LEFT" prefWidth="120.0">
+                <Button onAction="#tornaIndietro" style="-fx-background-color: transparent; -fx-border-color: -atra-su-barra-primario; -fx-text-fill: -atra-su-barra-primario; -fx-border-radius: 5; -fx-cursor: hand;" text="INDIETRO">
+                    <graphic><Icona iconLiteral="mdi2a-arrow-left" /></graphic>
+                </Button>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="IL TUO PROFILO" style="-fx-text-fill: -atra-su-barra;">
+                <font><Font name="System Bold" size="20.0" /></font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <Region prefWidth="120.0" />
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="TOP_CENTER" maxWidth="600.0" spacing="25.0" style="-fx-background-color: -atra-scheda; -fx-background-radius: 15; -fx-border-color: -atra-bordo; -fx-border-radius: 15; -fx-border-width: 2;" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
+            </padding>
+            <BorderPane.margin>
+                <Insets bottom="40.0" top="40.0" />
+            </BorderPane.margin>
+
+            <!-- SEZIONE 1: Dati dell'account -->
+            <VBox spacing="10.0">
+                <Label fx:id="usernameLabel" text="Username: Marco_99" style="-fx-text-fill: -atra-testo;">
+                    <font><Font name="System Bold" size="18.0" /></font>
+                </Label>
+                <Label fx:id="emailLabel" text="Email: marco@example.com" style="-fx-text-fill: -atra-testo-secondario;">
+                    <font><Font size="16.0" /></font>
+                </Label>
+            </VBox>
+
+            <!-- SEZIONE 2: Cronologia Comunicazioni -->
+            <VBox spacing="5.0" VBox.vgrow="ALWAYS">
+                <Label text="Cronologia Comunicazioni (Notifiche Admin)" style="-fx-text-fill: -atra-testo;">
+                    <font><Font name="System Bold" size="14.0" /></font>
+                </Label>
+                <ListView fx:id="comunicazioniList" prefHeight="300.0" VBox.vgrow="ALWAYS" style="-fx-background-color: -atra-campo; -fx-control-inner-background: -atra-campo; -fx-text-fill: -atra-testo;" />
+            </VBox>
+
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,22 @@
+# Bufalina: Orion 26B A4B v1.1 (Q4_1) di TheDrummer, finetune per il roleplay di Gemma 4 26B, Safe For Work.
+# Attiva circa 4 miliardi di parametri per ogni parola (MoE): è grande ma veloce.
+# Creazione: ollama create bufalina -f ollama/bufalina.Modelfile
+# Niente SYSTEM: le regole, il personaggio e la persona li invia AtraAI a ogni messaggio.
+FROM ../../../LaMiaIA/Modelli/bufalina.gguf
+
+# Formato di chat Gemma 4, come Margherita: Ollama usa il suo renderer ufficiale (gemma4), questo template resta come riserva
+TEMPLATE """{{- range .Messages }}<|turn>{{ if eq .Role "assistant" }}model{{ else }}{{ .Role }}{{ end }}
+{{ .Content }}<turn|>
+{{ end }}<|turn>model
+"""
+PARAMETER stop <turn|>
+PARAMETER stop <|turn>
+
+# Temperatura 0.7 invece di 0.9 (il valore dell'autore): nella prova del 25/11/2026 si contraddice di meno
+PARAMETER temperature 0.7
+PARAMETER top_k 64
+PARAMETER top_p 0.95
+# Finestra di contesto: uguale a Modello.finestraToken nell'app
+PARAMETER num_ctx 16384
+# Risposta massima: uguale a Modello.rispostaToken nell'app
+PARAMETER num_predict 600

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+<?import org.example.controller.Icona?>
+
+<BorderPane prefHeight="720.0" prefWidth="1080.0" style="-fx-background-color: #11111b;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.HomepageController">
+
+    <!-- HEADER: Barra superiore di navigazione -->
+    <top>
+        <HBox alignment="CENTER" prefHeight="70.0" style="-fx-background-color: #181825; -fx-border-color: #313244; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets left="30.0" right="30.0" />
+            </padding>
+
+            <!-- Tasto Esci (in un riquadro largo quanto quello del profilo, così il titolo resta centrato) -->
+            <HBox alignment="CENTER_LEFT" prefWidth="180.0">
+                <Button fx:id="logoutButton" onAction="#handleLogout" style="-fx-background-color: transparent; -fx-border-color: #f38ba8; -fx-text-fill: #f38ba8; -fx-border-radius: 5; -fx-cursor: hand;" text="Esci">
+                    <graphic><Icona iconLiteral="mdi2l-logout" /></graphic>
+                </Button>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <!-- Titolo Centrale -->
+            <Label text="ATRA AI - CENTRO DI CONTROLLO" textFill="#cba6f7">
+                <font>
+                    <Font name="System Bold" size="18.0" />
+                </font>
+            </Label>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <!-- Account Personale (Button cliccabile, nel riquadro gemello di quello di Esci) -->
+            <HBox alignment="CENTER_RIGHT" prefWidth="180.0">
+                <Button fx:id="profiloButton" onAction="#apriProfilo" style="-fx-background-color: transparent; -fx-cursor: hand;">
+                    <graphic>
+                        <HBox alignment="CENTER" spacing="10.0">
+                            <Label text="Il Tuo Profilo" textFill="#bac2de">
+                                <font><Font size="14.0" /></font>
+                            </Label>
+                            <Circle fill="#89b4fa" radius="16.0" />
+                        </HBox>
+                    </graphic>
+                </Button>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- CENTER: Griglia della Dashboard -->
+    <center>
+        <VBox alignment="CENTER" spacing="30.0" BorderPane.alignment="CENTER">
+
+            <!-- Testo di Benvenuto -->
+            <VBox alignment="CENTER" spacing="5.0">
+                <VBox.margin>
+                    <Insets bottom="10.0" />
+                </VBox.margin>
+                <Label fx:id="benvenutoLabel" text="Benvenuto su AtraAI" textFill="WHITE">
+                    <font><Font name="System Bold" size="32.0" /></font>
+                </Label>
+                <Label text="Seleziona un'area per iniziare" textFill="#a6adc8">
+                    <font><Font size="16.0" /></font>
+                </Label>
+            </VBox>
+
+            <!-- CONTENITORE DELLE CARD -->
+            <VBox maxWidth="640.0" spacing="20.0">
+
+                <!-- CARD PRIMARIA: ROLEPLAY -->
+                <Button fx:id="chatButton" onAction="#switchToChat" prefHeight="130.0" prefWidth="640.0" style="-fx-background-color: #89b4fa; -fx-text-fill: #11111b; -fx-background-radius: 12; -fx-cursor: hand;" text="ENTRA NEL ROLEPLAY (Chat)">
+                    <graphic><Icona iconLiteral="mdi2c-chat" /></graphic>
+                    <font><Font name="System Bold" size="22.0" /></font>
+                </Button>
+
+                <!-- CARD SECONDARIE: BOT e PERSONA affiancate -->
+                <HBox spacing="20.0">
+                    <!-- Card Bot (Aggiunto fx:id e onAction) -->
+                    <Button fx:id="botButton" onAction="#switchToLibreria" prefHeight="160.0" prefWidth="310.0" style="-fx-background-color: #1e1e2e; -fx-text-fill: white; -fx-border-color: #313244; -fx-border-radius: 12; -fx-background-radius: 12; -fx-cursor: hand;" text="LIBRERIA BOT">
+                        <graphic><Icona iconLiteral="mdi2r-robot" /></graphic>
+                        <font><Font name="System Bold" size="18.0" /></font>
+                    </Button>
+
+                    <!-- Card Persona (Aggiunto fx:id e onAction) -->
+                    <Button fx:id="personaButton" onAction="#switchToIdentita" prefHeight="160.0" prefWidth="310.0" style="-fx-background-color: #1e1e2e; -fx-text-fill: white; -fx-border-color: #313244; -fx-border-radius: 12; -fx-background-radius: 12; -fx-cursor: hand;" text="IDENTITÀ (Persona)">
+                        <graphic><Icona iconLiteral="mdi2d-drama-masks" /></graphic>
+                        <font><Font name="System Bold" size="18.0" /></font>
+                    </Button>
+                </HBox>
+
+                <!-- CARD AMMINISTRATORE: visibile solo se l'utente è un admin -->
+                <Button fx:id="moderazioneButton" onAction="#apriModerazione" managed="false" visible="false" prefHeight="60.0" prefWidth="640.0" style="-fx-background-color: transparent; -fx-text-fill: #f9e2af; -fx-border-color: #f9e2af; -fx-border-radius: 12; -fx-background-radius: 12; -fx-cursor: hand;" text="MODERAZIONE BOT">
+                    <graphic><Icona iconLiteral="mdi2s-shield-account" /></graphic>
+                    <font><Font name="System Bold" size="18.0" /></font>
+                </Button>
+
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- FOOTER: Note Legali, come nel Login (si leggono senza dover uscire dall'account) -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="20.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="40.0" />
+            </padding>
+            <Hyperlink onAction="#apriNoteLegali" style="-fx-text-fill: #a6adc8;" text="Note Legali" />
+        </HBox>
+    </bottom>
+</BorderPane>

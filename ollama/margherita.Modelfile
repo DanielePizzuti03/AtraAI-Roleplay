@@ -1,0 +1,23 @@
+# Margherita: Gemma 4 E4B Instruct (Q8_0), snello e veloce, Safe For Work.
+# Creazione: ollama create margherita -f ollama/margherita.Modelfile
+# Niente SYSTEM: le regole, il personaggio e la persona li invia AtraAI a ogni messaggio.
+FROM ../../../LaMiaIA/Modelli/margherita.gguf
+
+# Formato di chat Gemma 4 (lo stesso del chat_template contenuto nel file GGUF), con il ragionamento
+# spento: i turni sono <|turn>ruolo ... <turn|> e il bot ha il ruolo "model".
+# Ollama riconosce Gemma 4 e usa il suo renderer ufficiale (gemma4): questo template resta come riserva.
+TEMPLATE """{{- range .Messages }}<|turn>{{ if eq .Role "assistant" }}model{{ else }}{{ .Role }}{{ end }}
+{{ .Content }}<turn|>
+{{ end }}<|turn>model
+"""
+PARAMETER stop <turn|>
+PARAMETER stop <|turn>
+
+# Valori di campionamento consigliati da Google per Gemma
+PARAMETER temperature 1.0
+PARAMETER top_k 64
+PARAMETER top_p 0.95
+# Finestra di contesto: uguale a Modello.finestraToken nell'app (misura del 01/11/2026)
+PARAMETER num_ctx 32768
+# Risposta massima: uguale a Modello.rispostaToken nell'app
+PARAMETER num_predict 600

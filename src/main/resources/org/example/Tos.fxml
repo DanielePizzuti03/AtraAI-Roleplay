@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: -atra-sfondo; -fx-border-color: -atra-bordo; -fx-border-width: 2;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.TosController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <!-- Titolo -->
+    <Label text="Termini di Servizio (TOS)" style="-fx-text-fill: -atra-titolo;">
+        <font><Font name="System Bold" size="20.0" /></font>
+    </Label>
+
+    <!-- Area di testo (non modificabile dall'utente, text-wrap attivo) -->
+    <TextArea fx:id="testoTos" editable="false" prefHeight="300.0" prefWidth="400.0" wrapText="true" style="-fx-control-inner-background: -atra-scheda; -fx-text-fill: -atra-testo-secondario; -fx-border-color: -atra-bordo;" />
+
+    <!-- Bottone di chiusura -->
+    <Button fx:id="closeButton" onAction="#closeWindow" prefHeight="35.0" prefWidth="200.0" style="-fx-background-color: -atra-primario; -fx-text-fill: -atra-su-colore; -fx-font-weight: bold; -fx-cursor: hand;" text="HO LETTO E ACCETTO" />
+</VBox>

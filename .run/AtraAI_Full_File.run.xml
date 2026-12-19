@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="AtraAI Full (File)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="org.example.Main" />
+    <!-- Java 24+ avvisa quando JavaFX e il driver SQLite caricano librerie native e quando Marlin usa sun.misc.Unsafe: qui si autorizzano. IntelliJ mette il driver SQLite sul module path, dove è il modulo org.xerial.sqlitejdbc; con Maven è sul classpath, quindi nel pom.xml si autorizza ALL-UNNAMED -->
+    <option name="VM_PARAMETERS" value="--enable-native-access=javafx.graphics,org.xerial.sqlitejdbc --sun-misc-unsafe-memory-access=allow" />
+    <module name="AtraAI" />
+    <option name="PROGRAM_PARAMETERS" value="--full --file" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

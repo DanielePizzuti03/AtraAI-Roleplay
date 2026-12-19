@@ -1,0 +1,18 @@
+Testo dei Termini di Servizio (si aprono dalla Registrazione della GUI e della riga di comando).
+Ogni sezione inizia con "## Titolo"; le righe che iniziano con "- " diventano punti elenco.
+Questa intestazione non viene mostrata.
+
+## 1. Età minima
+AtraAI è riservata ai maggiorenni. Registrandoti dichiari di aver compiuto 18 anni. Il requisito vale anche se i modelli dell'app sono Safe For Work.
+
+## 2. Regole di base
+Il software è un simulatore locale. Mantieni un comportamento consono durante il roleplay.
+
+## 3. Privacy e Dati
+Tutte le tue chat, i personaggi creati e i salvataggi risiedono esclusivamente sul tuo disco rigido locale. AtraAI non trasmette alcun dato personale a server esterni.
+
+## 4. Responsabilità
+L'intelligenza artificiale genera risposte basate su pattern statistici. Il creatore del software non si assume la responsabilità per risposte inaspettate o storicamente non accurate dei bot.
+
+## 5. Licenza
+Progetto accademico per esame universitario.

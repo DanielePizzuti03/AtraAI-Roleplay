@@ -1,0 +1,37 @@
+Testo della pagina "Note Legali" (si apre dal Login e dalla Homepage).
+Ogni sezione inizia con "## Titolo"; le righe che iniziano con "- " diventano punti elenco.
+Questa intestazione non viene mostrata.
+
+## Chi siamo
+AtraAI è un progetto accademico realizzato per un esame universitario. Non è un prodotto commerciale e non ha scopo di lucro.
+
+## Età minima
+L'uso di AtraAI è riservato ai maggiorenni: registrandoti dichiari di aver compiuto 18 anni. Il requisito vale anche se i modelli dell'app sono Safe For Work.
+
+## Dati personali e privacy
+- I tuoi dati non lasciano il computer: account, bot, identità e chat restano nella cartella "dati" dell'applicazione, in un database SQLite oppure in semplici file.
+- La versione demo tiene tutto in memoria: alla chiusura dell'app i dati vengono persi.
+- Le password non vengono mai salvate in chiaro: l'app ne conserva solo un'impronta (hash) da cui non si può risalire alla password.
+- Le foto dei bot e delle identità non vengono copiate né inviate altrove: l'app ricorda soltanto dove si trovano sul tuo disco.
+
+## Intelligenza artificiale
+Le risposte dei personaggi sono generate da modelli linguistici eseguiti sul tuo computer tramite Ollama: le conversazioni non vengono inviate a servizi esterni.
+
+I testi sono prodotti in modo automatico: possono essere inesatti, incoerenti o del tutto inventati e non rappresentano il pensiero di chi ha realizzato AtraAI. I modelli usati sono modelli di terze parti, ciascuno soggetto alla propria licenza d'uso.
+
+## Icone
+Le icone dell'app vengono da Material Design Icons (Pictogrammers), distribuite con la licenza libera dei loro autori, e sono disegnate con la libreria Ikonli (licenza Apache 2.0).
+
+## Contenuti
+I modelli Margherita e Bufalina sono istruiti a restare Safe For Work: niente scene sessuali e niente violenza descritta nei dettagli.
+
+È vietato usare AtraAI per creare o diffondere contenuti illegali: prima di aprire una chat ti viene chiesto di dichiararlo.
+
+## Moderazione dei bot
+Ogni bot creato o modificato resta "In Attesa" finché un amministratore non lo controlla: solo i bot approvati si possono usare in chat. L'esito, con la motivazione, arriva tra le comunicazioni del tuo Profilo.
+
+## Personaggi
+I personaggi interpretati dai bot, anche quando si ispirano a figure storiche o letterarie, sono rappresentazioni di fantasia create dagli utenti.
+
+## Responsabilità
+Ogni utente è responsabile dei bot, delle identità e dei messaggi che crea. Chi ha realizzato AtraAI non risponde dei contenuti generati dai modelli né dell'uso che gli utenti ne fanno.

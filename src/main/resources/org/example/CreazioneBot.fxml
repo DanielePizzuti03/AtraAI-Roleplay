@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.example.controller.Icona?>
+
+<BorderPane prefHeight="720.0" prefWidth="1080.0" style="-fx-background-color: -atra-sfondo;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.CreazioneBotController">
+
+    <!-- HEADER: Barra superiore -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="70.0" style="-fx-background-color: -atra-barra; -fx-border-color: -atra-bordo; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets left="30.0" right="30.0" />
+            </padding>
+
+            <!-- Tasto Indietro (in un riquadro largo quanto lo spaziatore a destra, così il titolo resta centrato) -->
+            <HBox alignment="CENTER_LEFT" prefWidth="100.0">
+                <Button fx:id="backButton" onAction="#goBack" style="-fx-background-color: transparent; -fx-border-color: -atra-su-barra-primario; -fx-text-fill: -atra-su-barra-primario; -fx-border-radius: 5; -fx-cursor: hand;" text="INDIETRO">
+                    <graphic><Icona iconLiteral="mdi2a-arrow-left" /></graphic>
+                </Button>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Label text="CREAZIONE BOT" style="-fx-text-fill: -atra-su-barra;">
+                <font><Font name="System Bold" size="20.0" /></font>
+            </Label>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <!-- Spaziatore per bilanciare la centratura del titolo -->
+            <Region prefWidth="100.0" />
+        </HBox>
+    </top>
+
+    <!-- CENTER: Form Scorrevole -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background: -atra-sfondo; -fx-background-color: transparent;"
+                    BorderPane.alignment="CENTER">
+            <VBox alignment="TOP_CENTER" spacing="25.0">
+                <padding>
+                    <Insets bottom="50.0" left="150.0" right="150.0" top="40.0"/>
+                </padding>
+
+                <Label text="Compila i campi per dare vita al tuo nuovo personaggio." style="-fx-text-fill: -atra-testo-secondario;">
+                    <font>
+                        <Font size="15.0"/>
+                    </font>
+                </Label>
+
+                <!-- RIGA 1: Nome ed Età (Affiancati per sfruttare lo spazio desktop) -->
+                <HBox spacing="30.0">
+                    <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                        <Label text="Nome Bot" style="-fx-text-fill: -atra-testo;">
+                            <font>
+                                <Font name="System Bold" size="14.0"/>
+                            </font>
+                        </Label>
+                        <TextField fx:id="nomeField" promptText="Es. Dante Alighieri"
+                                   style="-fx-background-color: -atra-campo; -fx-text-fill: -atra-testo; -fx-background-radius: 5; -fx-padding: 8;"/>
+                    </VBox>
+                    <VBox spacing="5.0" prefWidth="120.0">
+                        <Label text="Età (≥ 18)" style="-fx-text-fill: -atra-testo;">
+                            <font>
+                                <Font name="System Bold" size="14.0"/>
+                            </font>
+                        </Label>
+                        <TextField fx:id="etaField" promptText="Solo num."
+                                   style="-fx-background-color: -atra-campo; -fx-text-fill: -atra-testo; -fx-background-radius: 5; -fx-padding: 8;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- RIGA 2: Sesso -->
+                <HBox spacing="30.0">
+                    <!-- Sesso (ToggleGroup per scelta singola) -->
+                    <VBox spacing="5.0">
+                        <Label text="Sesso" style="-fx-text-fill: -atra-testo;">
+                            <font>
+                                <Font name="System Bold" size="14.0"/>
+                            </font>
+                        </Label>
+                        <HBox spacing="2.0">
+                            <fx:define>
+                                <ToggleGroup fx:id="sessoGroup"/>
+                            </fx:define>
+                            <ToggleButton fx:id="btnMaschio" prefHeight="35.0" prefWidth="45.0"
+                                          style="-fx-base: -atra-campo; -fx-text-fill: -atra-testo; -fx-cursor: hand;" text="M"
+                                          toggleGroup="$sessoGroup"/>
+                            <ToggleButton fx:id="btnFemmina" prefHeight="35.0" prefWidth="45.0"
+                                          style="-fx-base: -atra-campo; -fx-text-fill: -atra-testo; -fx-cursor: hand;" text="F"
+                                          toggleGroup="$sessoGroup"/>
+                            <ToggleButton fx:id="btnNonBinario" prefHeight="35.0" prefWidth="45.0"
+                                          style="-fx-base: -atra-campo; -fx-text-fill: -atra-testo; -fx-cursor: hand;" text="N"
+                                          toggleGroup="$sessoGroup"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+
+                <!-- RIGA 3: Introduzione -->
+                <VBox spacing="5.0">
+                    <Label text="Introduzione (Breve descrizione del bot, non letta dal modello)" style="-fx-text-fill: -atra-testo;">
+                        <font>
+                            <Font name="System Bold" size="14.0"/>
+                        </font>
+                    </Label>
+                    <TextField fx:id="introField" promptText="Scrivi qui una rapida descrizione per l'amministratore..."
+                               style="-fx-background-color: -atra-campo; -fx-text-fill: -atra-testo; -fx-background-radius: 5; -fx-padding: 8;"/>
+                </VBox>
+
+                <!-- CAMPI DI TESTO MULTIRIGA (TextArea) -->
+                <VBox spacing="5.0">
+                    <Label text="Aspetto Fisico" style="-fx-text-fill: -atra-testo;">
+                        <font>
+                            <Font name="System Bold" size="14.0"/>
+                        </font>
+                    </Label>
+                    <TextArea fx:id="aspettoField" prefRowCount="5" promptText="Descrivi l'aspetto fisico..."
+                              style="-fx-control-inner-background: -atra-campo; -fx-text-fill: -atra-testo; -fx-background-color: transparent;"
+                              wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="5.0">
+                    <Label text="Carattere e Comportamento" style="-fx-text-fill: -atra-testo;">
+                        <font>
+                            <Font name="System Bold" size="14.0"/>
+                        </font>
+                    </Label>
+                    <TextArea fx:id="carattereField" prefRowCount="6"
+                              promptText="Come si comporta? Qual è il suo tono di voce?..."
+                              style="-fx-control-inner-background: -atra-campo; -fx-text-fill: -atra-testo; -fx-background-color: transparent;"
+                              wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="5.0">
+                    <Label text="Scenario" style="-fx-text-fill: -atra-testo;">
+                        <font>
+                            <Font name="System Bold" size="14.0"/>
+                        </font>
+                    </Label>
+                    <TextArea fx:id="scenarioField" prefRowCount="3"
+                              promptText="Descrivi il mondo o la situazione in cui vi trovate..."
+                              style="-fx-control-inner-background: -atra-campo; -fx-text-fill: -atra-testo; -fx-background-color: transparent;"
+                              wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="5.0">
+                    <Label text="Messaggio di Benvenuto" style="-fx-text-fill: -atra-testo;">
+                        <font>
+                            <Font name="System Bold" size="14.0"/>
+                        </font>
+                    </Label>
+                    <TextArea fx:id="msgBenvenutoField" prefRowCount="3"
+                              promptText="La prima frase che il bot dirà aprendo la chat..."
+                              style="-fx-control-inner-background: -atra-campo; -fx-text-fill: -atra-testo; -fx-background-color: transparent;"
+                              wrapText="true"/>
+                </VBox>
+
+                <VBox spacing="5.0">
+                    <Label text="Altre Info" style="-fx-text-fill: -atra-testo;">
+                        <font>
+                            <Font name="System Bold" size="14.0"/>
+                        </font>
+                    </Label>
+                    <TextArea fx:id="altreInfoField" prefRowCount="2"
+                              promptText="Qualsiasi altra direttiva da passare all'IA..."
+                              style="-fx-control-inner-background: -atra-campo; -fx-text-fill: -atra-testo; -fx-background-color: transparent;"
+                              wrapText="true"/>
+                </VBox>
+
+                <!-- GESTIONE FOTO -->
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <Label text="Imposta Foto:" style="-fx-text-fill: -atra-testo;">
+                        <font>
+                            <Font name="System Bold" size="14.0"/>
+                        </font>
+                    </Label>
+
+                    <!-- Anteprima della foto: il riquadro tratteggiato resta vuoto finché non se ne sceglie una -->
+                    <StackPane minHeight="80.0" minWidth="80.0" maxHeight="80.0" maxWidth="80.0"
+                               style="-fx-background-color: -atra-segnaposto; -fx-border-color: -atra-testo-tenue; -fx-border-style: dashed; -fx-border-radius: 5; -fx-background-radius: 5;">
+                        <ImageView fx:id="fotoAnteprima" visible="false"/>
+                    </StackPane>
+
+                    <Button fx:id="fotoButton" mnemonicParsing="false" onAction="#caricaFoto"
+                            style="-fx-background-color: -atra-primario; -fx-text-fill: -atra-su-colore; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 8 15;"
+                            text="Carica Foto (.jpg, .png)"/>
+                </HBox>
+
+                <!-- CHECKBOX SICUREZZA -->
+                <VBox spacing="10.0">
+                    <VBox.margin>
+                        <Insets top="10.0"/>
+                    </VBox.margin>
+                    <CheckBox fx:id="tosCheck" text="Dichiaro di rispettare i TOS" style="-fx-text-fill: -atra-testo-secondario;">
+                        <font>
+                            <Font size="13.0"/>
+                        </font>
+                    </CheckBox>
+                    <CheckBox fx:id="csamCheck" text="Dichiaro di non usare IA per scopi illegali, come diffusione CSAM" style="-fx-text-fill: -atra-testo-secondario;">
+                        <font>
+                            <Font size="13.0"/>
+                        </font>
+                    </CheckBox>
+                </VBox>
+
+                <!-- BOTTONE SALVATAGGIO -->
+                <Button onAction="#salvaBot" prefHeight="50.0" prefWidth="300.0"
+                        style="-fx-background-color: -atra-evidenza; -fx-text-fill: -atra-su-colore; -fx-font-size: 16px; -fx-font-weight: bold; -fx-background-radius: 25; -fx-cursor: hand;"
+                        text="COMPLETA CREAZIONE" contentDisplay="RIGHT">
+                    <graphic><Icona iconLiteral="mdi2a-arrow-right" /></graphic>
+                    <VBox.margin>
+                        <Insets top="20.0"/>
+                    </VBox.margin>
+                </Button>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

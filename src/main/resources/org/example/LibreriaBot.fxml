@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.example.controller.Icona?>
+
+<BorderPane prefHeight="720.0" prefWidth="1080.0" style="-fx-background-color: #11111b;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controller.LibreriaBotController">
+
+    <!-- HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="70.0" style="-fx-background-color: #181825; -fx-border-color: #313244; -fx-border-width: 0 0 1 0;" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets left="30.0" right="30.0" />
+            </padding>
+            <!-- Tasto Indietro (largo quanto + CREA BOT, così il titolo resta centrato) -->
+            <HBox alignment="CENTER_LEFT" prefWidth="150.0">
+                <Button fx:id="backButton" onAction="#tornaIndietro" style="-fx-background-color: transparent; -fx-border-color: #89b4fa; -fx-text-fill: #89b4fa; -fx-border-radius: 5; -fx-cursor: hand;" text="INDIETRO">
+                    <graphic><Icona iconLiteral="mdi2a-arrow-left" /></graphic>
+                </Button>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Label text="LIBRERIA BOT" textFill="#cba6f7">
+                <font><Font name="System Bold" size="20.0" /></font>
+            </Label>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Button fx:id="nuovoBotButton" onAction="#apriCreazioneBot" prefWidth="150.0" style="-fx-background-color: #a6e3a1; -fx-text-fill: #11111b; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand; -fx-padding: 5 0;" text="+ CREA BOT" />
+        </HBox>
+    </top>
+
+    <!-- CENTER: Lista Scorrevole dei Bot -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background: #11111b; -fx-background-color: transparent;" BorderPane.alignment="CENTER">
+            <VBox fx:id="listaBotContainer" alignment="TOP_CENTER" spacing="15.0">
+                <padding>
+                    <Insets bottom="40.0" left="150.0" right="150.0" top="40.0" />
+                </padding>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

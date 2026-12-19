@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="AtraAI CLI Full (SQLite)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="org.example.cli.MainCli" />
+    <!-- Interfaccia a riga di comando, senza JavaFX. La console di IntelliJ usa UTF-8: senza le due codifiche gli accenti si perdono -->
+    <option name="VM_PARAMETERS" value="--enable-native-access=org.xerial.sqlitejdbc -Dstdin.encoding=UTF-8 -Dstdout.encoding=UTF-8" />
+    <module name="AtraAI" />
+    <option name="PROGRAM_PARAMETERS" value="--full" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

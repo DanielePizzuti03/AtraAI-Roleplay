@@ -1,0 +1,58 @@
+/* Colori della GUI: tema scuro (palette Catppuccin Mocha).
+   stile.css non scrive mai un colore: usa queste variabili. */
+.root {
+    -atra-sfondo: #11111b;
+    -atra-barra: #181825;
+    /* Su una barra: titoli, tasti (Indietro) e titolo della Moderazione */
+    -atra-su-barra: #cba6f7;
+    -atra-su-barra-primario: #89b4fa;
+    -atra-su-barra-avviso: #f9e2af;
+    /* Riquadri dentro una scheda (es. la scheda del modello in Crea Roleplay) */
+    -atra-riquadro: #181825;
+    -atra-scheda: #1e1e2e;
+    -atra-campo: #313244;
+    -atra-bordo: #313244;
+    -atra-bordo-menu: #45475a;
+    -atra-segnaposto: #45475a;
+    -atra-selezione: #45475a;
+    -atra-testo: white;
+    -atra-testo-secondario: #bac2de;
+    -atra-testo-tenue: #a6adc8;
+    -atra-testo-spento: #7f849c;
+    -atra-titolo: #cba6f7;
+    -atra-evidenza: #cba6f7;
+    -atra-primario: #89b4fa;
+    -atra-primario-testo: #89b4fa;
+    -atra-su-colore: #11111b;
+    -atra-conferma: #a6e3a1;
+    -atra-successo: #a6e3a1;
+    -atra-avviso: #f9e2af;
+    -atra-pericolo: #f38ba8;
+    -atra-su-pericolo: #11111b;
+}
+
+/* Sfondi e bordi dei controlli di stile.css. Qui i colori sono scritti per esteso, con la variabile tra commenti:
+   -fx-background-color e -fx-border-color vengono controllati da SonarCloud con le regole del CSS standard,
+   che non conoscono le variabili di JavaFX. Se cambi un colore della palette, cambialo anche qui. */
+.context-menu {
+    -fx-background-color: #1e1e2e; /* -atra-scheda */
+    -fx-border-color: #45475a; /* -atra-bordo-menu */
+}
+
+.context-menu .separator .line {
+    -fx-border-color: #45475a transparent transparent transparent; /* -atra-bordo-menu */
+}
+
+.combo-box-base {
+    -fx-background-color: #313244; /* -atra-campo */
+    -fx-border-color: #313244; /* -atra-bordo */
+}
+
+.combo-box-base > .arrow-button > .arrow {
+    -fx-background-color: #a6adc8; /* -atra-testo-tenue */
+}
+
+.combo-box-popup > .list-view {
+    -fx-background-color: #1e1e2e; /* -atra-scheda */
+    -fx-border-color: #45475a; /* -atra-bordo-menu */
+}
