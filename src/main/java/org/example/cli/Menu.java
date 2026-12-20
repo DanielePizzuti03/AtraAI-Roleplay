@@ -49,7 +49,7 @@ final class Menu {
 
     /**
      * Ripropone il menu, ricostruito ogni volta con i dati aggiornati, finché l'utente non esce
-     * o la condizione non vale più (es. l'account è stato eliminato).
+     * o la condizione non vale più.
      */
     static void ripeti(Supplier<Menu> menu, BooleanSupplier condizione) {
         boolean continua = condizione.getAsBoolean();

@@ -12,7 +12,7 @@ import java.util.function.ToIntFunction;
 
 /**
  * Prepara il contesto da inviare all'IA a partire da un roleplay. I modelli non ricordano nulla tra una risposta
- * e l'altra, quindi a ogni messaggio ricevono tutto: il system prompt (regole, schede dei personaggi, ricordi)
+ * e l'altra, quindi a ogni messaggio ricevono tutto: il system prompt (regole, schede dei personaggi, promemoria)
  * e lo storico. Le regole sono scritte nel file regole.txt ({@link RegolePrompt}).
  * <p>
  * Lo storico è quello che entra nella finestra di contesto del modello: si parte dal messaggio più recente e si
