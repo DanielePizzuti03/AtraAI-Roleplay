@@ -10,13 +10,13 @@ package org.example.model;
  * la GUI la mostra accanto al nome del modello, la CLI non la usa.
  * <p>
  * La finestra di contesto e la risposta massima (token) sono i PARAMETER num_ctx e num_predict del Modelfile di ogni
- * pizza e vanno cambiate insieme a loro. La finestra è scelta con la misura del 01/11/2026 su RTX 5070 Ti Laptop
- * (12 GB): Margherita resta tutta sulla scheda video anche a 32K, Bufalina è più pesante e si ferma a 16K.
+ * pizza e vanno cambiate insieme a loro. La finestra è scelta con le misure fatte fino al 20/12/2026 su RTX 5070 Ti
+ * Laptop (12 GB): Margherita resta tutta sulla scheda video anche a 32K, Bufalina è più pesante e si ferma a 16K.
  */
 public enum Modello {
     MARGHERITA("Margherita", "mdi2p-pizza", "margherita", new Token(32_768, 600),
             "Buon roleplay con un modello snello e veloce."),
-    // Provata il 25/11/2026: ricorda i fatti della scena più di Margherita (18 su 18 contro 14)
+    // Provata il 25/11/2026: ricorda tutti i fatti della scena (18 su 18)
     BUFALINA("Bufalina", "mdi2c-cow", "bufalina", new Token(16_384, 600),
             "Roleplay ricco di dettagli, che ricorda bene la scena. Modello grande ma veloce.");
 
